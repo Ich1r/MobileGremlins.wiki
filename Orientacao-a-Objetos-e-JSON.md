@@ -211,9 +211,4 @@ O arquivo `curiosidades.json` guarda as categorias e itens da tela de curiosidad
 }
 ```
 
-## Regra importante
-
-Todo conteúdo visual e textual deve vir dos objetos criados a partir dos arquivos JSON.
-
-As telas podem possuir estrutura fixa de layout, mas dados como título, descrição, nomes, imagens, listas e links devem vir dos objetos.
 
