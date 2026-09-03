@@ -1,13 +1,16 @@
-O aplicativo deve ser orientado a objetos. Por isso, as informações do filme não serão escritas diretamente nas telas. Elas serão carregadas de arquivos JSON e transformadas em objetos.
+# Estrutura de Dados e Classes do Projeto
 
-## Classes principais
+O aplicativo é totalmente orientado a objetos. Nenhuma informação do filme é escrita diretamente do código das telas (`hardcoded`). Todos os dados são carregados dinamicamente a partir de arquivos JSON e transformados em objetos e modelos da aplicação.
 
-## Classe Filme
+---
+
+## Classes Principais
+
+### Classe Filme
 
 A classe `Filme` representa a obra principal do aplicativo.
 
-Principais atributos:
-
+**Principais atributos:**
 - `id`
 - `titulo`
 - `tituloOriginal`
@@ -16,6 +19,7 @@ Principais atributos:
 - `generos`
 - `duracaoMinutos`
 - `classificacao`
+- `imagemPrincipal`
 - `direcao`
 - `roteiro`
 - `producao`
@@ -24,69 +28,91 @@ Principais atributos:
 - `estudios`
 - `sinopseCurta`
 - `enredo`
-- `linksOficiais`
 
-## Classe PessoaElenco
+---
 
-A classe `PessoaElenco` representa cada ator ou atriz presente na tela de elenco.
+### Classe PessoaElenco
 
-Principais atributos:
+A classe `PessoaElenco` representa cada ator, atriz ou membro da equipe listado na tela de elenco.
 
+**Principais atributos:**
 - `nome`
 - `personagem`
 - `foto`
 - `siteOficial`
 
-O atributo `siteOficial` pode ser `null`. Quando for `null`, o aplicativo não deve mostrar botão de link externo.
+> **Nota:** O atributo `siteOficial` pode ser `null`. Quando for `null`, o aplicativo não exibirá o botão ou atalho de link externo no card do ator.
 
-## Classe MenuItemApp
+---
 
-A classe `MenuItemApp` representa cada botão da tela inicial.
+### Classe MenuItemApp
 
-Principais atributos:
+A classe `MenuItemApp` representa cada botão do menu principal presente na Tela Inicial.
 
+**Principais atributos:**
 - `id`
 - `titulo`
 - `icone`
 - `rota`
 
-## Classe SecaoConteudo
+---
 
-A classe `SecaoConteudo` representa uma seção textual, como regras dos Mogwai ou detalhes de produção.
+### Classe SecaoConteudo
 
-Principais atributos:
+A classe `SecaoConteudo` representa uma seção textual informativa na Tela de Detalhes, como as três regras dos Mogwai ou os detalhes de produção.
 
+**Principais atributos:**
 - `id`
 - `titulo`
 - `icone`
 - `descricao`
 - `itens`
 
-## Classe Curiosidade
+---
 
-A classe `Curiosidade` representa cada grupo de curiosidades mostrado na tela de curiosidades.
+### Classe Curiosidade
 
-Principais atributos:
+A classe `Curiosidade` representa cada grupo ou categoria de curiosidades exibido na Tela de Curiosidades.
 
+**Principais atributos:**
 - `id`
 - `icone`
 - `titulo`
 - `itens`
 
+---
+
+### Classe LinkOficial e CategoriaLink (Nova)
+
+As classes `LinkOficial` e `CategoriaLink` representam a estrutura de links externos agrupados na nova **Tela de Sites Oficiais**.
+
+**Atributos de LinkOficial:**
+- `rotulo`
+- `url`
+
+**Atributos de CategoriaLink:**
+- `id`
+- `titulo`
+- `links` (Lista de objetos `LinkOficial`)
+
+---
+
 ## Repository
 
-O carregamento dos dados será centralizado na classe `FilmeRepository`.
+O carregamento e mapeamento dos dados é centralizado na classe `FilmeRepository`.
 
-Métodos sugeridos:
-
+**Métodos obrigatórios:**
 - `carregarFilme()`
 - `carregarElenco()`
 - `carregarMenu()`
 - `carregarCuriosidades()`
+- `carregarSitesOficiais() `
 
-Esses métodos devem ler os arquivos JSON, converter o conteúdo com `jsonDecode` e retornar objetos prontos para as telas.
+Esses métodos leem os arquivos JSON correspondentes em `assets/data/`, realizam a conversão do conteúdo via `jsonDecode` e retornam instâncias das classes/modelos prontas para consumo das telas.
 
-## Estrutura das pastas
+---
+
+## Estrutura das Pastas de Assets
 
 ```text
 assets/
@@ -95,120 +121,8 @@ assets/
     elenco.json
     prototipo.json
     curiosidades.json
+    sites_oficiais.json
   images/
     filme/
     elenco/
     icones/
-```
-
-## Arquivo filme.json
-
-O arquivo `filme.json` guarda os dados principais do filme.
-
-```json
-{
-  "filme": {
-    "id": "gremlins-1984",
-    "titulo": "Gremlins",
-    "tituloOriginal": "Gremlins",
-    "ano": 1984,
-    "paisOrigem": "Estados Unidos",
-    "generos": ["Comédia", "Terror", "Fantasia", "Natalino"],
-    "duracaoMinutos": 106,
-    "classificacao": "PG",
-    "imagemPrincipal": "assets/images/filme/gizmo-home.png",
-    "direcao": {
-      "nome": "Joe Dante",
-      "siteOficial": "https://www.renfieldproductions.com/"
-    },
-    "roteiro": {
-      "nome": "Chris Columbus",
-      "siteOficial": null
-    },
-    "producaoExecutiva": [
-      {
-        "nome": "Steven Spielberg",
-        "siteOficial": "https://amblin.com/about/"
-      }
-    ],
-    "estudios": ["Warner Bros.", "Amblin Entertainment"],
-    "sinopseCurta": "Gremlins mistura comédia, terror e clima natalino.",
-    "enredo": [
-      "Billy Peltzer ganha de seu pai um Mogwai chamado Gizmo como presente de Natal.",
-      "Para cuidar da criatura, Billy precisa seguir três regras.",
-      "Quando as regras são quebradas, surgem Gremlins que espalham caos por Kingston Falls."
-    ]
-  }
-}
-```
-
-## Arquivo elenco.json
-
-O arquivo `elenco.json` guarda a lista de atores e personagens.
-
-```json
-{
-  "elenco": [
-    {
-      "nome": "Zach Galligan",
-      "personagem": "Billy Peltzer",
-      "foto": "assets/images/elenco/zach-galligan.jpg",
-      "siteOficial": null
-    },
-    {
-      "nome": "Phoebe Cates",
-      "personagem": "Kate Beringer",
-      "foto": "assets/images/elenco/phoebe-cates.jpg",
-      "siteOficial": null
-    }
-  ]
-}
-```
-
-## Arquivo prototipo.json
-
-O arquivo `prototipo.json` guarda textos, cores, rotas e configurações das telas.
-
-```json
-{
-  "home": {
-    "chamada": "DESCUBRA MAIS:",
-    "menu": [
-      {
-        "id": "enredo",
-        "titulo": "Enredo",
-        "icone": "assets/images/icones/livro.png",
-        "rota": "/enredo"
-      },
-      {
-        "id": "elenco",
-        "titulo": "Elenco",
-        "icone": "assets/images/icones/grupo.png",
-        "rota": "/elenco"
-      }
-    ]
-  }
-}
-```
-
-## Arquivo curiosidades.json
-
-O arquivo `curiosidades.json` guarda as categorias e itens da tela de curiosidades.
-
-```json
-{
-  "categorias": [
-    {
-      "id": "easter-eggs",
-      "icone": "lampada",
-      "titulo": "Easter Eggs e Participações Especiais",
-      "itens": [
-        "Steven Spielberg aparece rapidamente durante a convenção de inventores.",
-        "Jerry Goldsmith aparece na mesma convenção usando um chapéu de cowboy."
-      ]
-    }
-  ]
-}
-```
-
-
