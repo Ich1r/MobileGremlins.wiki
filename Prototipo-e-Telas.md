@@ -39,7 +39,7 @@ A tela inicial apresenta o tema do aplicativo e permite que o usuário escolha q
 
 ## Tela Enredo
 
-![Tela enredo](assets/prototipo/mobile2.png)
+![Tela enredo](https://github.com/Ich1r/MobileGremlins/blob/main/assets/prototipo/mobile2.png?raw=true)
 
 ### Finalidade da tela
 
@@ -73,7 +73,7 @@ A tela de enredo apresenta a história principal do filme, explicando quem é Gi
 
 ## Tela Elenco
 
-![Tela elenco](assets/prototipo/mobile3.png)
+![Tela elenco](https://github.com/Ich1r/MobileGremlins/blob/main/assets/prototipo/mobile3.png?raw=true)
 
 ### Finalidade da tela
 
@@ -125,7 +125,7 @@ A tela de elenco lista os atores e personagens do filme. Quando existir link ofi
 
 ## Tela Detalhes
 
-![Tela detalhes](assets/prototipo/mobile4.png)
+![Tela detalhes](https://github.com/Ich1r/MobileGremlins/blob/main/assets/prototipo/mobile4.png?raw=true)
 
 ### Finalidade da tela
 
@@ -164,7 +164,7 @@ A tela de detalhes apresenta informações complementares do filme, como as trê
 
 ## Tela Curiosidades
 
-![Tela curiosidades](assets/prototipo/mobile5.png)
+![Tela curiosidades](https://github.com/Ich1r/MobileGremlins/blob/main/assets/prototipo/mobile5.png?raw=true)
 
 ### Finalidade da tela
 
