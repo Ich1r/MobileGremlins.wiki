@@ -4,7 +4,8 @@ Esta página apresenta as telas do protótipo e descreve a finalidade de cada te
 
 ## Tela Inicial
 
-![Tela inicial](assets/prototipo/mobile1.png)
+![Tela inicial](https://github.com/Ich1r/MobileGremlins/blob/main/assets/prototipo/mobile1.png?raw=true)
+
 
 ### Finalidade da tela
 
