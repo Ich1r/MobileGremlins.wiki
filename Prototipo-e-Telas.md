@@ -87,7 +87,7 @@ A tela de enredo apresenta a história principal do filme, explicando quem é Gi
 
 ## Tela Elenco
 
-<img width="863" height="1800" alt="image" src="https://github.com/user-attachments/assets/bd21e240-8507-4004-9fc5-42965f079f30" />
+<img width="859" height="1809" alt="image" src="https://github.com/user-attachments/assets/b9d1f28f-9d56-4727-ac1b-bf1c1c3988dd" />
 
 ### Finalidade da tela
 
@@ -145,7 +145,7 @@ A tela de elenco lista os atores e personagens do filme. Quando existir link ofi
 
 ## Tela Detalhes
 
-<img width="863" height="1800" alt="image" src="https://github.com/user-attachments/assets/bab84611-df2f-44a3-ab0c-a2047e3c4864" />
+<img width="876" height="1800" alt="image" src="https://github.com/user-attachments/assets/1b2869f6-3667-45bd-8cc7-9a8b1590e3a6" />
 
 ### Finalidade da tela
 
