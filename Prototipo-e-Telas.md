@@ -1,281 +1,145 @@
-# Protótipo e Telas
+# Protótipo
 
-Esta página apresenta as telas do protótipo e descreve a finalidade de cada tela, a localização e uso das imagens, os widgets utilizados nos elementos visuais e as classes, atributos ou métodos associados.
+## Visão geral
 
----
+Antes da implementação em Flutter, foi desenvolvido um protótipo das telas do aplicativo. A versão implementada no código mantém, de forma geral, a mesma estrutura visual e organização planejadas no protótipo, com os conteúdos sendo carregados pelos arquivos JSON e as funcionalidades previstas sendo adaptadas para o aplicativo final.
 
-## Tela Inicial
+A seção abaixo apresenta, para cada tela, um espaço para inserir **a imagem do protótipo** e, logo em seguida, **a imagem do resultado final no aplicativo**.
 
-<img width="876" height="1789" alt="image" src="https://github.com/user-attachments/assets/025cc8e1-da36-47b3-9d42-5a2edbe063a2" />
+### Mapa de navegação
 
-### Finalidade da tela
+```mermaid
+flowchart TD
+    A[Home / Gremlins] --> B[Enredo]
+    A --> C[Elenco]
+    A --> D[Detalhes]
+    A --> E[Curiosidades]
+    A --> F[Links]
+    B --> A
+    C --> A
+    D --> A
+    E --> A
+    F --> A
+    F --> G[Navegador externo]
+```
 
-A tela inicial apresenta o tema do aplicativo, exibe a identidade visual principal do filme e permite que o usuário escolha qual área de conteúdo deseja navegar.
+## Tela 1 — Home
 
-### Localização das imagens nesta tela
+### Finalidade
 
-- **Imagem Principal do Gizmo e Título:** Localizada no topo/centro da tela, em um círculo com corte arredondado, tendo o título "Gremlins" sobreposto em curva vermelha na parte superior.
-- **Ícones dos Botões:** Localizados dentro de cada card no grid de navegação (Grid 2x2), posicionados acima dos textos explicativos de cada botão.
+É a tela de entrada do aplicativo. Apresenta a identidade visual do projeto e oferece os principais caminhos de navegação:
 
-### Elementos visuais
+- Enredo
+- Elenco
+- Detalhes
+- Curiosidades
+- Links e sites relacionados
 
-- **Título Gremlins**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `Filme.titulo`
-  - O texto vem do arquivo `filme.json`.
+### Imagem do protótipo
 
-- **Imagem principal do Gizmo**
-  - Widget utilizado: `Image.asset` com `ClipOval` e `Stack`
-  - Classe/atributo associado: `Filme.imagemPrincipal`
-  - O caminho da imagem vem do arquivo `filme.json`.
+<img width="291" height="640" alt="image" src="https://github.com/user-attachments/assets/dfec9e99-27ab-4e7f-bb5f-fabbd1871b7c" />
 
-- **Texto "DESCUBRA MAIS:"**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `HomeConfig.chamada`
-  - O texto vem do arquivo `prototipo.json`.
+### Resultado da implementação
 
-- **Botões Enredo, Elenco, Detalhes e Curiosidades**
-  - Widget utilizado: `GridView.count`, `InkWell`, `Container`, `Icon` e `Text`
-  - Classe/atributo associado: `List<MenuItemApp>`
-  - Cada botão usa `MenuItemApp.titulo`, `MenuItemApp.icone` e `MenuItemApp.rota`.
+<img width="922" height="960" alt="image" src="https://github.com/user-attachments/assets/43d52f12-a0cf-4523-be10-5945f853841b" />
 
-- **Ação dos botões**
-  - Método associado: `NavegacaoService.abrirTela(item.rota)`
-  - A rota de cada botão vem do arquivo `prototipo.json`.
+### Composição visual implementada
 
----
+A parte superior utiliza fundo roxo, título “Gremlins” e uma imagem circular do Gizmo. O centro da tela traz quatro cartões organizados em duas linhas. O rodapé possui um botão destinado à tela de links.
 
-## Tela Enredo
+## Tela 2 — Enredo
 
-<img width="873" height="1792" alt="image" src="https://github.com/user-attachments/assets/ffba1a44-c1c1-432e-bff0-e24c5a032a20" />
+### Finalidade
 
-### Finalidade da tela
+Apresentar o enredo completo do filme de forma contínua e legível.
 
-A tela de enredo apresenta a história principal do filme, explicando quem é Gizmo, quais são as regras dos Mogwai e como os Gremlins passam a ameaçar a cidade.
+### Imagem do protótipo
 
-### Localização das imagens nesta tela
+<img width="301" height="657" alt="image" src="https://github.com/user-attachments/assets/bc557181-1b6a-4155-bacc-a45f81249df0" />
 
-- **Imagem de Fundo:** Ocupa toda a extensão do fundo do dispositivo (`Positioned.fill`), cobrindo a tela do topo ao rodapé, posicionada atrás do texto de leitura e coberta por um filtro de opacidade transparente.
+### Resultado da implementação
 
-### Elementos visuais
+<img width="921" height="959" alt="image" src="https://github.com/user-attachments/assets/862ed79b-004a-4e0c-80eb-5d79c32ac563" />
 
-- **Imagem de fundo**
-  - Widget utilizado: `Stack`, `Positioned.fill` e `Image.asset`
-  - Classe/atributo associado: `TelaConteudo.imagemFundo`
-  - O caminho da imagem vem do arquivo `prototipo.json`.
+### Composição visual implementada
 
-- **Camada transparente sobre o fundo**
-  - Widget utilizado: `Container`
-  - Classe/atributo associado: `TelaConteudo.overlayOpacity`
-  - A opacidade vem do arquivo `prototipo.json`.
+- botão “Back” no topo;
+- título “Enredo”;
+- texto carregado de `enredo.json`;
+- caixa com borda tracejada personalizada para destacar o conteúdo.
 
-- **Botão Back**
-  - Widget utilizado: `IconButton` e `TextButton`
-  - Método associado: `NavegacaoService.voltar()`
+## Tela 3 — Elenco
 
-- **Título Enredo**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `TelaConteudo.titulo`
-  - O título vem do arquivo `prototipo.json`.
+### Finalidade
 
-- **Texto do enredo**
-  - Widget utilizado: `SingleChildScrollView`, `Column` e `Text`
-  - Classe/atributo associado: `Filme.enredo`
-  - Os parágrafos vêm do arquivo `filme.json`.
+Exibir os personagens principais/integrantes selecionados no projeto, mostrando nome, personagem, biografia e imagem.
 
----
+### Imagem do protótipo
 
-## Tela Elenco
+<img width="299" height="662" alt="image" src="https://github.com/user-attachments/assets/ea5739a5-f351-4446-88d2-377583e52439" />
 
-<img width="859" height="1809" alt="image" src="https://github.com/user-attachments/assets/b9d1f28f-9d56-4727-ac1b-bf1c1c3988dd" />
+### Resultado da implementação
 
-### Finalidade da tela
+<img width="925" height="958" alt="image" src="https://github.com/user-attachments/assets/41520919-d347-431c-9b7a-ccf35e2ba78e" />
 
-A tela de elenco lista os atores e personagens do filme. Quando existir link oficial confiável, o item do elenco poderá direcionar o usuário para o site correspondente.
+### Composição visual implementada
 
-### Localização das imagens nesta tela
+Cada integrante aparece em um cartão separado dentro de uma `ListView.separated`. O avatar possui 56×56 pixels e utiliza a imagem indicada no JSON; em caso de falha, é mostrado um placeholder.
 
-- **Fotos dos Atores:** Localizadas no canto esquerdo de cada card individual de ator (`ElencoCard`), organizadas em uma lista vertical rolável.
+## Tela 4 — Detalhes
 
-### Elementos visuais
+### Finalidade
 
-- **Botão Back**
-  - Widget utilizado: `IconButton` e `TextButton`
-  - Método associado: `NavegacaoService.voltar()`
+Apresentar informações ampliadas sobre regras do Mogwai, bastidores de produção e características do filme.
 
-- **Título Elenco**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `TelaConteudo.titulo`
-  - O título vem do arquivo `prototipo.json`.
+### Imagem do protótipo
 
-- **Ícone de estrela**
-  - Widget utilizado: `Icon`
-  - Classe/atributo associado: `TelaConteudo.iconeTitulo`
-  - O ícone vem do arquivo `prototipo.json`.
+<img width="298" height="646" alt="image" src="https://github.com/user-attachments/assets/072bac2a-376e-4a29-8a1e-9bfb6a56862d" />
 
-- **Lista de atores**
-  - Widget utilizado: `ListView.builder`
-  - Classe/atributo associado: `List<PessoaElenco>`
-  - A lista vem do arquivo `elenco.json`.
+### Resultado da implementação
 
-- **Card de ator**
-  - Widget utilizado: `Card` ou `Container` com `BoxDecoration`
-  - Classe associada: `ElencoCard`
-  - O card recebe um objeto `PessoaElenco`.
+<img width="925" height="941" alt="image" src="https://github.com/user-attachments/assets/bbb290af-0742-4d3a-8308-3b0880fa5848" />
 
-- **Foto do ator**
-  - Widget utilizado: `Image.asset` com `ClipRRect`
-  - Classe/atributo associado: `PessoaElenco.foto`
+### Composição visual implementada
 
-- **Nome do ator**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `PessoaElenco.nome`
+- imagem de capa no topo;
+- botão “Back” sobre a imagem;
+- título “Detalhes”;
+- introdução geral;
+- seções com emoji, título, introdução, bullets e/ou parágrafos.
 
-- **Nome do personagem**
-  - Widget utilizado: `Text` ou `RichText`
-  - Classe/atributo associado: `PessoaElenco.personagem`
+## Tela 5 — Curiosidades
 
-- **Link oficial**
-  - Widget utilizado: `InkWell` ou `TextButton`
-  - Classe/atributo associado: `PessoaElenco.siteOficial`
-  - Método associado: `NavegacaoService.abrirUrl(ator.siteOficial)`
-  - O botão só aparece se `siteOficial` não for `null`.
+### Finalidade
 
----
+Apresentar fatos adicionais sobre participações, roteiro original, efeitos especiais e legado cultural.
 
-## Tela Detalhes
+### Imagem do protótipo
 
-<img width="876" height="1800" alt="image" src="https://github.com/user-attachments/assets/1b2869f6-3667-45bd-8cc7-9a8b1590e3a6" />
+<img width="294" height="644" alt="image" src="https://github.com/user-attachments/assets/e5dd972a-62f5-4d17-9af0-b72664ad6048" />
 
-### Finalidade da tela
+### Resultado da implementação
 
-A tela de detalhes apresenta informações complementares do filme, como as três regras dos Mogwai, dados de produção, bastidores e informações técnicas.
+<img width="926" height="964" alt="image" src="https://github.com/user-attachments/assets/26aacdd8-5925-4bd8-bab1-481cd77883b5" />
 
-### Localização das imagens nesta tela
+### Composição visual implementada
 
-- **Banner Superior:** Localizado no topo da tela, ocupando toda a largura horizontal e ficando posicionado logo abaixo do botão de navegação e acima do título e textos detalhados.
+A estrutura é semelhante à tela de Detalhes, mas utiliza os dados de `curiosidades.json` e a imagem `gizmo_curiosidades.jpg`.
 
-### Elementos visuais
+## Tela 6 — Links
 
-- **Banner superior**
-  - Widget utilizado: `SizedBox` e `Image.asset`
-  - Classe/atributo associado: `TelaConteudo.banner`
-  - O caminho da imagem vem do arquivo `prototipo.json`.
+### Finalidade
 
-- **Botão Back**
-  - Widget utilizado: `IconButton` e `TextButton`
-  - Método associado: `NavegacaoService.voltar()`
+Reunir links externos relacionados ao filme e aos profissionais envolvidos.
 
-- **Título Detalhes**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `TelaConteudo.titulo`
-  - O título vem do arquivo `prototipo.json`.
+### Imagem do protótipo
 
-- **Texto introdutório**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `Filme.sinopseCurta`
-  - O texto vem do arquivo `filme.json`.
+<img width="294" height="639" alt="image" src="https://github.com/user-attachments/assets/40c8faa8-3446-4cc1-95e7-c1947c58e327" />
 
-- **Seções de detalhes**
-  - Widget utilizado: `Column`, `ListView` e `Text`
-  - Classe/atributo associado: `List<SecaoConteudo>`
-  - As seções vêm do arquivo `filme.json`.
+### Resultado da implementação
 
-- **Lista das três regras**
-  - Widget utilizado: `Column` com itens em `Text`
-  - Classe/atributo associado: `SecaoConteudo.itens`
-  - Os itens vêm do arquivo `filme.json`.
+<img width="928" height="963" alt="image" src="https://github.com/user-attachments/assets/a99086c8-b40d-4995-af69-d2d442c68ac0" />
 
----
+### Composição visual implementada
 
-## Tela Curiosidades
-
-<img width="889" height="1807" alt="image" src="https://github.com/user-attachments/assets/a07b7a8b-71a9-4674-a307-482cc29e5db9" />
-
-### Finalidade da tela
-
-A tela de curiosidades mostra fatos especiais sobre o filme, incluindo referências, participações, roteiro original e efeitos práticos usados na produção.
-
-### Localização das imagens nesta tela
-
-- **Imagem de Fundo:** Ocupa a totalidade da tela ao fundo (`Positioned.fill`), servindo como plano de fundo temático coberto por um container semitransparente para permitir leitura fluida.
-
-### Elementos visuais
-
-- **Imagem de fundo**
-  - Widget utilizado: `Stack`, `Positioned.fill` e `Image.asset`
-  - Classe/atributo associado: `TelaConteudo.imagemFundo`
-  - O caminho da imagem vem do arquivo `curiosidades.json`.
-
-- **Camada de leitura**
-  - Widget utilizado: `Container`
-  - Classe/atributo associado: `TelaConteudo.overlayOpacity`
-  - A opacidade vem do arquivo `curiosidades.json`.
-
-- **Botão Back**
-  - Widget utilizado: `IconButton` e `TextButton`
-  - Método associado: `NavegacaoService.voltar()`
-
-- **Título Curiosidades**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `TelaConteudo.titulo`
-  - O título vem do arquivo `curiosidades.json`.
-
-- **Categorias de curiosidades**
-  - Widget utilizado: `ListView.builder`
-  - Classe/atributo associado: `List<Curiosidade>`
-  - As categorias vêm do arquivo `curiosidades.json`.
-
-- **Título da categoria**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `Curiosidade.titulo`
-
-- **Ícone da categoria**
-  - Widget utilizado: `Icon`
-  - Classe/atributo associado: `Curiosidade.icone`
-
-- **Itens da categoria**
-  - Widget utilizado: `Column` e `Text`
-  - Classe/atributo associado: `Curiosidade.itens`
-
----
-
-## Tela Sites Oficiais
-
-<img width="876" height="1800" alt="image" src="https://github.com/user-attachments/assets/37a9ea36-2cba-4120-9dac-c90337570953" />
-
-### Finalidade da tela
-
-A tela de sites oficiais reúne hiperlinks externos que direcionam o usuário para páginas oficiais do filme, lojas, redes sociais, perfis dos atores, diretores e estúdios envolvidos na produção.
-
-### Localização das imagens nesta tela
-
-- **Logo/Imagem de Cabeçalho:** Localizada na área central superior da tela, acima da lista de categorias, trazendo a arte circular do Gizmo com a logo estilizada em vermelho.
-
-### Elementos visuais
-
-- **Cabeçalho Ilustrado**
-  - Widget utilizado: `Image.asset` e `Center`
-  - Classe/atributo associado: `TelaSites.headerImage`
-  - O caminho da imagem vem do arquivo `sites_oficiais.json`.
-
-- **Botão Back**
-  - Widget utilizado: `TextButton` ou `IconButton` com ícone `< Back`
-  - Método associado: `NavegacaoService.voltar()`
-
-- **Título da Tela ("Gremlins")**
-  - Widget utilizado: `Text`
-  - Classe/atributo associado: `TelaSites.titulo`
-
-- **Categorias de Links ("Sites oficiais de Gremlins", "Pessoas do filme", "Fóruns e comunidades")**
-  - Widget utilizado: `Text` com formatação em negrito/sublinhado
-  - Classe/atributo associado: `CategoriaLink.nome`
-
-- **Lista de Links Externos**
-  - Widget utilizado: `ListView.builder`, `Column`, `Row` e `RichText`
-  - Classe/atributo associado: `List<LinkOficial>`
-  - Os dados da lista vêm do arquivo `sites_oficiais.json`.
-
-- **Ação do Link**
-  - Método associado: `NavegacaoService.abrirUrl(link.url)`
-
+A tela possui cabeçalho roxo com título e imagem do Gizmo, seguida de grupos de links. Cada item pode ser selecionado para abrir o endereço no navegador externo.
