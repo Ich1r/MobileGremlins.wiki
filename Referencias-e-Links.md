@@ -1,49 +1,52 @@
+# Referências
+
+As referências abaixo servem para documentar tanto os dados do filme quanto os endereços disponibilizados no aplicativo.
+
+## Referências principais
+
+1. **Amblin Entertainment — Gremlins (1984).** Página oficial do filme, com créditos de direção, roteiro, elenco, produção e sinopse.  
+   https://amblin.com/movie/gremlins/
+
+2. **American Film Institute (AFI) Catalog — Gremlins (1984).** Registro com ficha técnica, elenco, duração, data de lançamento e observações históricas sobre o filme.  
+   https://catalog.afi.com/Film/68263-GREMLINS
+
+3. **IMDb — Gremlins (1984).** Base de dados utilizada no projeto para referência de elenco e créditos complementares.  
+   https://www.imdb.com/title/tt0087363/
+
+## Links externos cadastrados no aplicativo
+
+### Sites oficiais de Gremlins
+
+- Warner Bros. — Gremlins: https://www.warnerbros.co.jp/home_entertainment/wo4c1scuye/
+- Amblin Entertainment — Gremlins: https://amblin.com/movie/gremlins/
+- Warner Bros. Entertainment — YouTube: https://www.youtube.com/@WarnerBrosEntertainment
+- Gremlins Movie — Facebook: https://www.facebook.com/GremlinsMovie
+- Warner Bros. Shop Brasil: https://www.lojawarnerbros.com.br/
+- WB Shop — Gremlins: https://wbshop.com/collections/gremlins
+
+### Pessoas do filme
+
+- Elenco completo de Gremlins — IMDb: https://www.imdb.com/title/tt0087363/fullcredits/
+- Corey Feldman — site oficial: https://coreyfeldman.net/
+- Corey Feldman — redes sociais oficiais: https://coreyfeldman.net/social-media-platform-links/
+- Howie Mandel — site oficial: https://www.howiemandel.com/
+- Jonathan Banks — site: https://jonathanbanks.net/
+- Chris Walas Creatures — site: https://www.chriswalascreatures.com/
+- Michael Finnell — perfil profissional: https://www.renfieldproductions.com/team/mike-finnell
+- Steven Spielberg / Amblin Entertainment: https://amblin.com/about/
+- Lucasfilm — Kathleen Kennedy: https://www.lucasfilm.com/who-we-are/our-story/
+
+### Fóruns e comunidades
+
+- Gremlins no IMDb: https://www.imdb.com/title/tt0087363/
+- Gremlins no Letterboxd: https://letterboxd.com/film/gremlins/
+- Comunidade r/Gremlins no Reddit: https://www.reddit.com/r/gremlins/
+
+## Referências de implementação
+
+- Flutter — documentação oficial: https://docs.flutter.dev/
+- Dart — documentação oficial: https://dart.dev/
+- `url_launcher` — pacote utilizado para navegação externa: https://pub.dev/packages/url_launcher
 
 
-## Referências de pesquisa
-
-- Warner Bros. - Gremlins: https://www.warnerbros.co.jp/home_entertainment/wo4c1scuye/
-- AFI Catalog - Gremlins: https://catalog.afi.com/Film/68263-GREMLINS
-- Apple TV - Gremlins: https://tv.apple.com/us/movie/gremlins/umc.cmc.6qdrdeg3wuivry6du9bxq945y
-- MPA Film Ratings - Histórico do sistema de classificação: https://50th.filmratings.com/core/
-
-## Links oficiais ou institucionais
-
-- Amblin - Steven Spielberg: https://amblin.com/about/
-- Renfield Productions - Joe Dante e Michael Finnell: https://www.renfieldproductions.com/
-
-## Observação sobre links dos artistas
-
-O enunciado pede que o aplicativo direcione para sites oficiais dos artistas e da obra quando houver.
-
-Por isso, no arquivo JSON, o campo `siteOficial` deve receber uma URL apenas quando existir um site oficial ou institucional confiável.
-
-Quando não houver site oficial encontrado, o campo deve ficar como `null`.
-
-Exemplo:
-
-```json
-{
-  "nome": "Phoebe Cates",
-  "personagem": "Kate Beringer",
-  "siteOficial": null
-}
-```
-
-Nesse caso, o aplicativo não deve mostrar botão de link externo para essa pessoa.
-
-## Assets utilizados
-
-- Imagens do protótipo fornecidas para o trabalho.
-- Imagens do filme e do elenco que deverão ser adicionadas na pasta `assets/images`.
-- Ícones de livro, grupo, detalhes e lâmpada usados na tela inicial.
-
-## Observação sobre imagens
-
-Caso sejam usadas imagens retiradas da internet, é importante registrar:
-
-- Nome da imagem.
-- Link de origem.
-- Autor ou site.
-- Finalidade no aplicativo.
 
