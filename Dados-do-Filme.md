@@ -1,65 +1,59 @@
-Identificação da obra
+# Dados do filme
 
-- **Título original:** Gremlins
-- **Ano de lançamento:** 1984
-- **País de origem:** Estados Unidos
-- **Gêneros:** comédia, terror, fantasia e filme natalino
-- **Direção:** Joe Dante
-- **Roteiro:** Chris Columbus
-- **Produção:** Michael Finnell
-- **Produção executiva:** Steven Spielberg
-- **Música:** Jerry Goldsmith
-- **Estúdios:** Warner Bros. e Amblin Entertainment
-- **Duração:** 106 minutos
-- **Classificação original:** PG
+## Identificação
 
-## Enredo
+| Informação | Dado |
+|---|---|
+| Título | *Gremlins* |
+| Ano | 1984 |
+| Direção | Joe Dante |
+| Roteiro | Chris Columbus |
+| Produção | Michael Finnell |
+| Fotografia | John Hora |
+| Montagem | Tina Hirsch |
+| Direção de arte / produção | James H. Spencer |
+| Trilha sonora | Jerry Goldsmith |
+| Empresas associadas | Warner Bros. e Amblin Entertainment |
+| Gêneros | Comédia e horror / fantasia |
+| Duração | 106 minutos |
+| Lançamento nos EUA | 8 de junho de 1984 |
 
-O filme conta a história de Billy Peltzer, um jovem que ganha de Natal uma criatura chamada Gizmo, pertencente à espécie Mogwai. Apesar de parecer dócil e inofensivo, Gizmo exige cuidados muito específicos.
+Os dados acima são compatíveis com o catálogo da AFI e com a página oficial da Amblin. A AFI registra *Gremlins* como uma produção de 1984, com direção de Joe Dante, roteiro de Chris Columbus, produção de Michael Finnell, duração de 106 minutos e lançamento em 8 de junho de 1984.
 
-Existem três regras principais para cuidar de um Mogwai:
+## Enredo resumido
 
-- Não expor à luz forte.
-- Não molhar.
-- Não alimentar depois da meia-noite.
+O protagonista Billy Peltzer recebe de seu pai uma criatura chamada Gizmo, um Mogwai. Junto com o presente vêm três regras: não molhar a criatura, mantê-la longe de luz forte e nunca alimentá-la depois da meia-noite. O descumprimento dessas regras inicia uma cadeia de acontecimentos que transforma pequenos Mogwais em Gremlins e provoca uma noite de caos em Kingston Falls.
 
-Quando essas regras são quebradas, surgem novas criaturas que se transformam em Gremlins. Diferente de Gizmo, eles são agressivos, destrutivos e causam caos pela cidade de Kingston Falls.
+A página oficial da Amblin descreve a mesma premissa básica e destaca as três regras como elemento central da história.
 
-Billy, Kate e Gizmo precisam enfrentar os Gremlins antes que eles destruam a cidade e se espalhem ainda mais.
+## Personagens e elenco representados no aplicativo
 
-## Elenco principal
+O JSON `assets/data/elenco.json` organiza **9 integrantes/personagens**, cada registro contendo nome, personagem, biografia e, quando disponível, imagem. Entre os nomes presentes estão:
 
-- **Zach Galligan:** Billy Peltzer
-- **Phoebe Cates:** Kate Beringer
-- **Hoyt Axton:** Rand Peltzer
-- **Frances Lee McCain:** Lynn Peltzer
-- **Corey Feldman:** Pete Fountaine
-- **Polly Holliday:** Ruby Deagle
-- **Judge Reinhold:** Gerald Hopkins
-- **Keye Luke:** Sr. Wing
-- **Dick Miller:** Murray Futterman
+- Howie Mandel — voz de Gizmo
+- Zach Galligan — Billy Peltzer
+- Phoebe Cates — Kate Beringer
+- Hoyt Axton — Rand Peltzer
+- Frances Lee McCain — Lynn Peltzer
+- Polly Holliday — Ruby Deagle
+- Dick Miller — Murray Futterman
+- Corey Feldman — Pete Fountaine
+- Keye Luke — Sr. Wing / avô
 
-## Dados que serão usados no aplicativo
+A AFI confirma, entre outros créditos, Zach Galligan como Billy, Phoebe Cates como Kate, Hoyt Axton como Rand Peltzer, Polly Holliday como Mrs. Deagle, Frances Lee McCain como Lynn, Dick Miller como Mr. Futterman, Keye Luke como Grandfather e Corey Feldman como Pete. O catálogo também registra que Howie Mandel forneceu a voz de Gizmo e não recebeu crédito na tela no lançamento original.
 
-No aplicativo, os dados do filme serão representados pela classe `Filme`. Essa classe será preenchida com as informações carregadas do arquivo `filme.json`.
+## Contexto do filme
 
-Entre os principais atributos da classe estarão:
+*Gremlins* combina fantasia, humor e horror em torno de uma criatura aparentemente inofensiva e das consequências do descumprimento de regras simples. O filme também ficou associado à discussão sobre a classificação indicativa nos Estados Unidos em 1984. A AFI registra que *Gremlins* foi lançado originalmente com classificação **PG**, e que a controvérsia daquele período coincidiu com a proposta de criação do **PG-13** pela MPAA. Portanto, na documentação do projeto, é mais preciso dizer que *Gremlins* **participou do contexto que impulsionou o debate** sobre a nova categoria, e não que recebeu PG-13 no lançamento.
 
-- `titulo`
-- `ano`
-- `paisOrigem`
-- `generos`
-- `duracaoMinutos`
-- `classificacao`
-- `direcao`
-- `roteiro`
-- `producao`
-- `producaoExecutiva`
-- `musica`
-- `estudios`
-- `enredo`
-- `linksOficiais`
+## Estrutura de dados utilizada no aplicativo
 
+Os dados informativos do aplicativo são separados em cinco arquivos JSON:
 
+- `enredo.json` → parágrafos do enredo.
+- `elenco.json` → lista de integrantes do elenco/personagens.
+- `detalhes.json` → introdução, seções, bullets e parágrafos de detalhes.
+- `curiosidades.json` → curiosidades organizadas por seções.
+- `links.json` → grupos de links externos.
 
----
+Essa divisão permite alterar textos e adicionar itens sem precisar reconstruir a interface das telas.
